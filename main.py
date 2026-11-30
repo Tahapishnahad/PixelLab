@@ -9,6 +9,7 @@ from pixellab.processor import (
     resize_image,
     rotate_image,
     grayscale_image,
+    color_card
 )
 
 
@@ -94,6 +95,30 @@ def handle_grayscale(args):
 
     print(f"Changed image color mode to grayscale. Saved at {unique_path}")
 
+def handle_color_card(args):
+    path = args.image
+    
+    result = color_card(color=args.color, size=(args.width, args.height), color_mode=args.mode)
+
+    source = Path(path)
+    save_path = source.with_name(
+        f"{source.stem}_{args.color}_card{source.suffix}"
+    )
+
+    unique_path = get_available_path(save_path)
+
+    result.save(unique_path)
+
+    try:
+        result.save(unique_path)
+    except OSError:
+        unique_path.unlink(missing_ok=True)
+        raise
+    finally:
+        result.close()
+
+    print(f"Created color card at {unique_path} with {args.color} color.")
+
 
 def get_available_path(path_name: Path) -> Path:
     if not path_name.exists():
@@ -159,6 +184,21 @@ def create_parser():
     grayscale_parser.add_argument("image")
 
     grayscale_parser.set_defaults(func=handle_grayscale)
+
+    card_parser = subparsers.add_parser(
+        "color_card",
+        help="Make color cards",
+    )
+
+    card_parser.add_argument("image")
+
+    card_parser.add_argument("--width", type=int, required=True)
+    card_parser.add_argument("--height", type=int, required=True)
+    card_parser.add_argument("--color", type=str, required=True)
+    card_parser.add_argument("--mode", type=str, default="RGB")
+
+
+    card_parser.set_defaults(func=handle_color_card)
 
     return parser
 

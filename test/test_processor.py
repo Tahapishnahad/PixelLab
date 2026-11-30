@@ -158,3 +158,32 @@ def test_color_card(tmp_path):
         assert (img.getpixel((0, 0))) == 226
         assert img.size == (300, 200)
         assert img.mode == "L"
+
+    with pytest.raises(ValueError):
+        color_card(color="red", size=(-100, 434), color_mode="RGB")
+
+    with pytest.raises(ValueError):
+        color_card(color="red", size=(100,), color_mode="RGB")
+
+    with pytest.raises(ValueError):
+        color_card(color="red", size=(0, 434), color_mode="RGB")
+
+    with pytest.raises(TypeError):
+        color_card(color="red", size=("", True), color_mode="RGB")
+
+    with pytest.raises(TypeError):
+        color_card(color="red", size=(False, True), color_mode="RGB")
+
+    with pytest.raises(ValueError):
+        color_card(color="red", size=(9, 10, 10), color_mode="RGB")
+
+    with pytest.raises(TypeError):
+        color_card(color="red", size=[100, 200], color_mode="RGB")
+
+    with pytest.raises(ValueError):
+        color_card(color="undefined_color", size=[200, 200], color_mode="RGB")
+
+    with pytest.raises(ValueError):
+        color_card(color="red", size=[200, 200], color_mode="UNDEFINED")
+
+
