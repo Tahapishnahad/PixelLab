@@ -3,7 +3,6 @@ from pathlib import Path
 
 from PIL import Image
 
-
 def get_image_info(
     image: Image.Image,
     image_path: str | Path
@@ -63,3 +62,8 @@ def grayscale_image(image: Image.Image) -> Image.Image:
         target_mode = "LA"
 
     return image.convert(target_mode)
+
+def color_card(color: str, size: tuple[int, int], color_mode: str) -> Image.Image:
+    color_card_image = Image.new(mode=color_mode, size=size, color=color)
+
+    return color_card_image

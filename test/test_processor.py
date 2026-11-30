@@ -1,4 +1,4 @@
-from PIL import Image
+from PIL import Image, ImageColor
 from pixellab.processor import *
 import pytest
 
@@ -138,3 +138,23 @@ def test_grayscale_image(tmp_path):
 
     assert result.mode == "L"
 
+def test_color_card(tmp_path):
+    path = tmp_path / "test.jpeg"
+
+    image = color_card(color="red", size=(200, 200), color_mode="RGB")
+    image.save(path)
+    image.close()
+
+    with Image.open(path) as img:
+        assert (img.getpixel((0, 0))) == (254, 0, 0)
+        assert img.size == (200, 200)
+        assert img.mode == "RGB"
+
+    image = color_card(color="yellow", size=(300, 200), color_mode="L")
+    image.save(path)
+    image.close()
+
+    with Image.open(path) as img:
+        assert (img.getpixel((0, 0))) == 226
+        assert img.size == (300, 200)
+        assert img.mode == "L"
